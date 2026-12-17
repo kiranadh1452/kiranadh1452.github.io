@@ -636,6 +636,33 @@ button {
   border-radius: 4px;
 }
 
+.case-card__diagram {
+  margin: var(--space-2) 0 var(--space-4);
+  padding: var(--space-4);
+  background: var(--surface-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  transition: border-color 300ms, background-color 300ms;
+}
+
+.case-card__diagram pre {
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  overflow-x: auto;
+  margin: 0;
+}
+
+.case-card__diagram figcaption {
+  font-size: var(--type-small);
+  line-height: 1.6;
+  color: var(--text-tertiary);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border-subtle);
+}
+
 .case-card__row {
   display: grid;
   grid-template-columns: 5.5rem 1fr;
@@ -748,7 +775,8 @@ button {
 }
 
 .exp-card__location,
-.exp-card__date {
+.exp-card__date,
+.exp-card__note {
   font-size: var(--type-label);
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -764,6 +792,21 @@ button {
   color: var(--text-primary);
   margin-bottom: var(--space-3);
   line-height: 1.2;
+  transition: color 300ms;
+}
+
+.exp-card__note {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-style: italic;
+}
+
+.exp-card__subtitle {
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  color: var(--text-tertiary);
+  margin-top: calc(-1 * var(--space-2));
+  margin-bottom: var(--space-3);
   transition: color 300ms;
 }
 
@@ -913,6 +956,11 @@ button {
   font-family: var(--font-mono);
   font-size: var(--type-small);
   user-select: none;
+}
+
+.project-card__link--private,
+.project-card__link--private:hover {
+  color: var(--text-tertiary);
 }
 
 .project-card__link--live {
@@ -1308,5 +1356,8 @@ button {
 
   .nav__links {
     gap: var(--space-4);
+    padding-right: var(--space-6);
+    -webkit-mask-image: linear-gradient(to right, #000 75%, transparent);
+    mask-image: linear-gradient(to right, #000 75%, transparent);
   }
 }
